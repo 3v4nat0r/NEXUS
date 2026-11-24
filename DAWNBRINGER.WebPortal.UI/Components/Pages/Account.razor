@@ -207,7 +207,7 @@
                                         <MudTextField @bind-Value="PasswordUpdateFormModel.Password"
                                                       For="@(() => PasswordUpdateFormModel.Password)"
                                                       Label="New Password"
-                                                      HelperText="At least 8 characters long."
+                                                      HelperText="@($"Use at least {PortalPasswordLimits.MinimumLength} characters.")"
                                                       Variant="Variant.Outlined"
                                                       InputType="@NewPasswordInputType"
                                                       Adornment="Adornment.End"

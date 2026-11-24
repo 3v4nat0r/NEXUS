@@ -91,41 +91,6 @@
     box-shadow: 0 0 18px rgba(var(--kongor-primary-rgb), 0.35);
 }
 
-/* --- Timeline Cards ---------------------------------------- */
-
-.timeline-card {
-    background: var(--kongor-timeline-surface) !important;
-    border: 1px solid rgba(var(--kongor-primary-rgb), 0.15) !important;
-    transition: transform var(--kongor-transition-speed) ease,
-                box-shadow var(--kongor-transition-speed) ease,
-                border-color var(--kongor-transition-speed) ease;
-}
-
-.timeline-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 24px rgba(var(--kongor-primary-rgb), 0.12);
-    border-color: rgba(var(--kongor-primary-rgb), 0.25) !important;
-}
-
-.mud-timeline-modifiers .mud-timeline-item-content .timeline-card::before {
-    top: calc(50% - 17px) !important;
-    border-top: 17px solid transparent !important;
-    border-bottom: 17px solid transparent !important;
-    border-right: 17px solid rgba(var(--kongor-primary-rgb), 0.15) !important;
-}
-
-.mud-timeline-modifiers .mud-timeline-item-content .timeline-card::after {
-    border-right: 17px solid var(--kongor-timeline-surface) !important;
-}
-
-.mud-timeline-position-alternate .mud-timeline-item:nth-child(2n+1):not(.mud-timeline-item-start) .timeline-card::before {
-    left: -17px !important;
-}
-
-.mud-timeline-position-alternate .mud-timeline-item:nth-child(2n):not(.mud-timeline-item-end) .timeline-card::before {
-    right: -17px !important;
-}
-
 /* --- AppBar & Navigation ----------------------------------- */
 
 .kongor-appbar {

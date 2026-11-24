@@ -34,7 +34,7 @@
                     <MudTextField @bind-Value="FormModel.Password"
                                   For="@(() => FormModel.Password)"
                                   Label="Password"
-                                  HelperText="At least 8 characters long."
+                                  HelperText="@($"Use at least {PortalPasswordLimits.MinimumLength} characters. Try a passphrase made of unrelated words, like ‘orbit lantern mango velvet’. Choose your own words.")"
                                   Variant="Variant.Outlined"
                                   InputType="@PasswordInputType"
                                   Adornment="Adornment.End"

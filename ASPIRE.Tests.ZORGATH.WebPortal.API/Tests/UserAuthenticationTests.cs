@@ -11,7 +11,7 @@ public sealed class UserAuthenticationTests(ZORGATHIntegrationWebApplicationFact
 
     [Test]
     [Arguments("login@kongor.com", "LoginPlayer", "SecurePassword123!")]
-    [Arguments("auth@kongor.net", "AuthUser", "MyP@ssw0rd!")]
+    [Arguments("auth@kongor.net", "AuthUser", "fern amber kite")]
     public async Task Log_In_User_With_Valid_Credentials_Returns_OK_With_Valid_JWT(string emailAddress, string accountName, string password)
     {
         JWTAuthenticationService jwtAuthenticationService = new (webApplicationFactory);
@@ -75,7 +75,7 @@ public sealed class UserAuthenticationTests(ZORGATHIntegrationWebApplicationFact
 
     [Test]
     [Arguments("wrongpass@kongor.com", "WrongPassUser", "CorrectPassword123!", "WrongPassword123!")]
-    [Arguments("badauth@kongor.net", "BadAuthUser", "RightP@ss!", "WrongP@ss!")]
+    [Arguments("badauth@kongor.net", "BadAuthUser", "fern amber kite", "WrongP@ss!")]
     public async Task Log_In_User_With_Invalid_Password_Returns_Unauthorized(string emailAddress, string accountName, string correctPassword, string wrongPassword)
     {
         JWTAuthenticationService jwtAuthenticationService = new (webApplicationFactory);
@@ -100,7 +100,7 @@ public sealed class UserAuthenticationTests(ZORGATHIntegrationWebApplicationFact
 
     [Test]
     [Arguments("claims@kongor.com", "ClaimsUser", "SecurePassword123!")]
-    [Arguments("jwt@kongor.net", "JWTUser", "MyP@ssw0rd!")]
+    [Arguments("jwt@kongor.net", "JWTUser", "fern amber kite")]
     public async Task Log_In_User_JWT_Contains_All_Required_Claims(string emailAddress, string accountName, string password)
     {
         JWTAuthenticationService jwtAuthenticationService = new (webApplicationFactory);
@@ -127,7 +127,7 @@ public sealed class UserAuthenticationTests(ZORGATHIntegrationWebApplicationFact
 
     [Test]
     [Arguments("fullflow@kongor.com", "FlowUser", "SecurePassword123!")]
-    [Arguments("complete@kongor.net", "CompleteUser", "MyP@ssw0rd!")]
+    [Arguments("complete@kongor.net", "CompleteUser", "fern amber kite")]
     public async Task Complete_Authentication_Flow_Register_Email_Then_User_Then_Login_Succeeds(string emailAddress, string accountName, string password)
     {
         JWTAuthenticationService jwtAuthenticationService = new (webApplicationFactory);
@@ -164,7 +164,7 @@ public sealed class UserAuthenticationTests(ZORGATHIntegrationWebApplicationFact
 
     [Test]
     [Arguments("caselogin@kongor.com", "CaseLoginUser", "CaseLoginUser", "SecurePassword123!")]
-    [Arguments("UPPERCASELOGIN@kongor.net", "UPPERCASEUSER", "UPPERCASEUSER", "MyP@ssw0rd!")]
+    [Arguments("UPPERCASELOGIN@kongor.net", "UPPERCASEUSER", "UPPERCASEUSER", "fern amber kite")]
     public async Task Log_In_User_With_Exact_Case_Account_Name_Returns_OK(string emailAddress, string registeredAccountName, string loginAccountName, string password)
     {
         JWTAuthenticationService jwtAuthenticationService = new (webApplicationFactory);
@@ -189,7 +189,7 @@ public sealed class UserAuthenticationTests(ZORGATHIntegrationWebApplicationFact
 
     [Test]
     [Arguments("caselogin@kongor.com", "CaseLoginUser", "caseloginuser", "SecurePassword123!")]
-    [Arguments("UPPERCASELOGIN@kongor.net", "UPPERCASEUSER", "uppercaseuser", "MyP@ssw0rd!")]
+    [Arguments("UPPERCASELOGIN@kongor.net", "UPPERCASEUSER", "uppercaseuser", "fern amber kite")]
     public async Task Log_In_User_With_Different_Case_Account_Name_Returns_OK(string emailAddress, string registeredAccountName, string loginAccountName, string password)
     {
         JWTAuthenticationService jwtAuthenticationService = new (webApplicationFactory);
@@ -216,7 +216,7 @@ public sealed class UserAuthenticationTests(ZORGATHIntegrationWebApplicationFact
 
     [Test]
     [Arguments("expiry@kongor.com", "ExpiryUser", "SecurePassword123!")]
-    [Arguments("tokenlife@kongor.net", "TokenLifeUser", "MyP@ssw0rd!")]
+    [Arguments("tokenlife@kongor.net", "TokenLifeUser", "fern amber kite")]
     public async Task Log_In_User_JWT_Has_Valid_Expiration_Claim(string emailAddress, string accountName, string password)
     {
         JWTAuthenticationService jwtAuthenticationService = new (webApplicationFactory);

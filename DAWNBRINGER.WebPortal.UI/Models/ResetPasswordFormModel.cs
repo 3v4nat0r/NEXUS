@@ -3,7 +3,7 @@ namespace DAWNBRINGER.WebPortal.UI.Models;
 public class ResetPasswordFormModel
 {
     [Required(ErrorMessage = "New Password Is Required")]
-    [StringLength(128, ErrorMessage = "The New Password Must Be At Least 8 Characters Long", MinimumLength = 8)]
+    [StringLength(128, ErrorMessage = "The New Password Must Be Between {2} And {1} Characters Long", MinimumLength = PortalPasswordLimits.MinimumLength)]
     public string Password { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Password Confirmation Is Required")]

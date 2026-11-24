@@ -91,14 +91,10 @@ public class AccountPasswordController(MerrickContext databaseContext, ILogger<A
         if (payload.Password.Equals(payload.ConfirmPassword).Equals(false))
             return BadRequest($@"Password ""{payload.ConfirmPassword}"" Does Not Match ""{payload.Password}"" (These Values Are Only Visible To You)");
 
-        // Validate Password Strength In Non-Development Environments
-        if (HostEnvironment.IsDevelopment() is false)
-        {
-            ValidationResult passwordValidationResult = await new PasswordValidator().ValidateAsync(payload.Password);
+        ValidationResult passwordValidationResult = await new PasswordValidator().ValidateAsync(payload.Password);
 
-            if (passwordValidationResult.IsValid is false)
-                return BadRequest(passwordValidationResult.Errors.Select(error => error.ErrorMessage));
-        }
+        if (passwordValidationResult.IsValid is false)
+            return BadRequest(passwordValidationResult.Errors.Select(error => error.ErrorMessage));
 
         Token? token = await MerrickContext.Tokens.SingleOrDefaultAsync(token =>
             token.Value.ToString().Equals(payload.Token)
@@ -163,14 +159,10 @@ public class AccountPasswordController(MerrickContext databaseContext, ILogger<A
         if (payload.Password.Equals(payload.ConfirmPassword).Equals(false))
             return BadRequest($@"Password ""{payload.ConfirmPassword}"" Does Not Match ""{payload.Password}"" (These Values Are Only Visible To You)");
 
-        // Validate Password Strength In Non-Development Environments
-        if (HostEnvironment.IsDevelopment() is false)
-        {
-            ValidationResult passwordValidationResult = await new PasswordValidator().ValidateAsync(payload.Password);
+        ValidationResult passwordValidationResult = await new PasswordValidator().ValidateAsync(payload.Password);
 
-            if (passwordValidationResult.IsValid is false)
-                return BadRequest(passwordValidationResult.Errors.Select(error => error.ErrorMessage));
-        }
+        if (passwordValidationResult.IsValid is false)
+            return BadRequest(passwordValidationResult.Errors.Select(error => error.ErrorMessage));
 
         string userEmailAddress = User.Claims.GetUserEmailAddress();
 

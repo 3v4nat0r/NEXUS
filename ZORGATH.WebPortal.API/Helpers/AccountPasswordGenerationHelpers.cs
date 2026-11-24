@@ -14,7 +14,7 @@ public static class AccountPasswordGenerationHelpers
     ///     Generates a cryptographically random account password containing alphabetic, numeric, and special characters.
     ///     The generated password meets the minimum requirements enforced by <see cref="PasswordValidator"/>.
     /// </summary>
-    public static string GenerateRandomPassword(int alphabeticCount = 6, int numericCount = 3, int specialCount = 3)
+    public static string GenerateRandomPassword(int alphabeticCount = 9, int numericCount = 3, int specialCount = 3)
     {
         Span<char> password = stackalloc char[alphabeticCount + numericCount + specialCount];
 
